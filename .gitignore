@@ -1,4 +1,4 @@
 # 素材由 tools/build.py 从原 2D 仓库下载生成，不进仓库
 assets/
-# 抖音开发者工具本地状态
+# 开发者工具本地状态
 *.local.json

@@ -1,4 +1,4 @@
-/* Canvas UI：抖音小游戏没有 DOM，原网页版的按钮/弹窗全部在这里用 Canvas 重画。
+/* Canvas UI：小游戏没有 DOM，原网页版的按钮/弹窗全部在这里用 Canvas 重画。
    游戏状态和逻辑仍在原源码里（mode/g/best 等），这里只负责显示和触摸命中。 */
 'use strict';
 const homeImage = loadImg('home.webp');

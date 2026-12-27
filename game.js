@@ -1,8 +1,8 @@
-/* 奶蛙酷跑 · 抖音小游戏版（由 tools/build.py 从 src/ 拼接生成，勿直接改本文件） */
+/* 奶蛙酷跑 · 小游戏版（由 tools/build.py 从 src/ 拼接生成，勿直接改本文件） */
 
 /* ===== src/adapter.js ===== */
-/* 抖音小游戏适配层：把网页版用到的 BOM/DOM 能力映射到 tt.* API。
-   抖音小游戏没有 window/document/localStorage，只有 tt 系列 API 和 Canvas。
+/* 小游戏适配层：把网页版用到的 BOM/DOM 能力映射到 tt.* API。
+   小游戏没有 window/document/localStorage，只有 tt 系列 API 和 Canvas。
    本文件必须在所有游戏源码之前执行（tools/build.py 负责拼接顺序）。
    在普通浏览器里打开时会自动用 DOM 模拟 tt，方便本地预览调试。 */
 (function () {
@@ -167,7 +167,7 @@
   };
   FakeCanvas.prototype.toDataURL = function () { return ''; };
 
-  /* 素材在包内统一放 assets/，webp 已在构建时转成 jpg/png（抖音不收 webp） */
+  /* 素材在包内统一放 assets/，webp 已在构建时转成 jpg/png（平台不收 webp） */
   var ASSET_MAP = {
     'alps.webp': 'alps.jpg', 'home.webp': 'home.jpg', 'laugh.webp': 'laugh.jpg',
     'officer.webp': 'officer.jpg', 'strong.webp': 'strong.jpg', 'mini.webp': 'mini.jpg',
@@ -2600,7 +2600,7 @@ applyLanguage();
 requestAnimationFrame(loop);
 
 /* ===== src/ui.js ===== */
-/* Canvas UI：抖音小游戏没有 DOM，原网页版的按钮/弹窗全部在这里用 Canvas 重画。
+/* Canvas UI：小游戏没有 DOM，原网页版的按钮/弹窗全部在这里用 Canvas 重画。
    游戏状态和逻辑仍在原源码里（mode/g/best 等），这里只负责显示和触摸命中。 */
 'use strict';
 const homeImage = loadImg('home.webp');

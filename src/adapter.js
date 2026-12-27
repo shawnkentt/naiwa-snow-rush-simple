@@ -1,5 +1,5 @@
-/* 抖音小游戏适配层：把网页版用到的 BOM/DOM 能力映射到 tt.* API。
-   抖音小游戏没有 window/document/localStorage，只有 tt 系列 API 和 Canvas。
+/* 小游戏适配层：把网页版用到的 BOM/DOM 能力映射到 tt.* API。
+   小游戏没有 window/document/localStorage，只有 tt 系列 API 和 Canvas。
    本文件必须在所有游戏源码之前执行（tools/build.py 负责拼接顺序）。
    在普通浏览器里打开时会自动用 DOM 模拟 tt，方便本地预览调试。 */
 (function () {
@@ -164,7 +164,7 @@
   };
   FakeCanvas.prototype.toDataURL = function () { return ''; };
 
-  /* 素材在包内统一放 assets/，webp 已在构建时转成 jpg/png（抖音不收 webp） */
+  /* 素材在包内统一放 assets/，webp 已在构建时转成 jpg/png（平台不收 webp） */
   var ASSET_MAP = {
     'alps.webp': 'alps.jpg', 'home.webp': 'home.jpg', 'laugh.webp': 'laugh.jpg',
     'officer.webp': 'officer.jpg', 'strong.webp': 'strong.jpg', 'mini.webp': 'mini.jpg',

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""构建抖音小游戏包。
+"""构建小游戏包。
 
 用法：
     python3 tools/build.py            # 拼接 game.js + 准备 assets/
@@ -8,7 +8,7 @@
 素材不在本仓库里（二进制文件），构建时从原 2D 仓库下载：
     https://github.com/shawnkentt/naiwa-snow-rush
 如果同级目录有 ../naiwa-snow-rush 检出，优先用本地文件。
-webp 会转成 jpg（抖音小游戏不收 .webp），需要 Pillow：pip install Pillow
+webp 会转成 jpg（小游戏不收 .webp），需要 Pillow：pip install Pillow
 """
 import argparse
 import io
@@ -92,7 +92,7 @@ def build_assets() -> None:
 
 
 def build_bundle() -> None:
-    parts = ["/* 奶蛙酷跑 · 抖音小游戏版（由 tools/build.py 从 src/ 拼接生成，勿直接改本文件） */\n"]
+    parts = ["/* 奶蛙酷跑 · 小游戏版（由 tools/build.py 从 src/ 拼接生成，勿直接改本文件） */\n"]
     for name in BUNDLE_ORDER:
         parts.append(f"\n/* ===== src/{name} ===== */\n")
         parts.append((SRC / name).read_text(encoding="utf-8"))
@@ -110,7 +110,7 @@ def main() -> None:
         build_assets()
     size = sum(p.stat().st_size for p in ROOT.rglob("*")
                if p.is_file() and ".git" not in p.parts)
-    print(f"工程目录合计 {size / 1024 / 1024:.2f} MB（抖音普通包上限 20 MB，src/tools/README 不打包）")
+    print(f"工程目录合计 {size / 1024 / 1024:.2f} MB（普通包上限 20 MB，src/tools/README 不打包）")
 
 
 if __name__ == "__main__":
