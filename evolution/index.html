@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>奶蛙进化论 · 从奶蛋跑到奶蛙</title>
+<meta name="description" content="从奶蛋跑到奶蛙：滑动换道、跳过木栏、躲开肥嘟嘟，一路进化成奶蛙">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; background: #2e5e14;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 375px; height: 812px;
+    transform-origin: center center; background: #a3e635; overflow: hidden;
+    touch-action: none; user-select: none; -webkit-user-select: none; }
+  #game-canvas { position: absolute; inset: 0; width: 375px; height: 812px; display: block; }
+  .overlay { position: absolute; inset: 0; display: none; flex-direction: column;
+    align-items: center; justify-content: center; padding: 0 32px; z-index: 5; }
+  .card { width: 100%; background: rgba(255,255,255,.95); border-radius: 24px;
+    padding: 28px 24px; display: flex; flex-direction: column; align-items: center; }
+  .btn { width: 100%; height: 56px; border: 2px solid #4d7c0f; border-radius: 999px;
+    background: #facc15; color: #1a2e05; font-size: 20px; font-weight: 900; cursor: pointer; }
+  .btn:active { transform: scale(.97); }
+  .btn-ghost { height: 44px; margin-top: 12px; border: none; background: #ecfccb;
+    font-size: 16px; font-weight: 700; color: #3f6212; }
+  #startOverlay { background: linear-gradient(rgba(46,94,20,.25), rgba(46,94,20,.55)); }
+  #startOverlay h1 { font-size: 44px; font-weight: 900; color: #fff; letter-spacing: 2px;
+    text-shadow: 0 3px 0 #2e5e14, 0 6px 18px rgba(0,0,0,.35); transform: rotate(-3deg); }
+  #startOverlay .sub { margin: 14px 0 6px; padding: 5px 16px; border-radius: 999px;
+    background: rgba(46,94,20,.75); color: #fef9c3; font-size: 16px; font-weight: 800; }
+  #startOverlay .how { margin: 18px 0 26px; color: #fff; font-size: 14px; font-weight: 700;
+    text-align: center; line-height: 1.9; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  #startBtn { width: 240px; height: 62px; font-size: 24px; background: #fb923c;
+    border-color: #c2410c; color: #fff; box-shadow: 0 6px 0 #c2410c; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  #pauseBtn { position: absolute; right: 12px; top: 240px; width: 44px; height: 32px;
+    border-radius: 16px; background: rgba(46,94,20,.55); border: 1px solid rgba(255,255,255,.35);
+    display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 4; padding: 0; }
+  #pauseIcon { display: flex; gap: 4px; align-items: center; }
+  #pauseIcon .bar { width: 4px; height: 14px; border-radius: 2px; background: #fff; }
+  #pauseIcon .tri { width: 0; height: 0; margin-left: 3px; border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent; border-left: 11px solid #fff; }
+  #pauseOverlay { background: rgba(0,0,0,.35); z-index: 6; cursor: pointer; }
+  #pauseOverlay .pill { border-radius: 999px; background: rgba(46,94,20,.85);
+    padding: 12px 26px; color: #fff; font-size: 18px; font-weight: 900; }
+  #hint { position: absolute; left: 0; right: 0; bottom: 118px; display: flex;
+    justify-content: center; pointer-events: none; opacity: 0; transition: opacity .8s; z-index: 3; }
+  #hint span { border-radius: 999px; background: rgba(46,94,20,.55); padding: 6px 14px;
+    color: #fff; font-size: 12px; font-weight: 700; }
+  .dim { background: rgba(26,46,5,.5); }
+  .card h2 { font-size: 26px; font-weight: 900; color: #1a2e05; }
+  .card p { margin-top: 12px; font-size: 16px; font-weight: 700; color: #3f6212; text-align: center; }
+  .card .amber { color: #d97706; font-weight: 800; }
+  .card .btn { margin-top: 20px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas" width="375" height="812"></canvas>
+  <button id="pauseBtn" aria-label="暂停"><span id="pauseIcon"></span></button>
+  <div id="hint"><span>左右滑动换道 · 上滑跳 · 下滑蹲，躲开肥嘟嘟！</span></div>
+
+  <div id="startOverlay" class="overlay">
+    <h1>奶蛙进化论</h1>
+    <div class="sub">从奶蛋跑到奶蛙</div>
+    <div class="how">左右滑动换道 · 上滑跳 · 下滑蹲<br>电脑上用方向键 / WASD / 空格<br>躲开肥嘟嘟和失控车，坚持住超人强！</div>
+    <button id="startBtn" class="btn">开始游戏</button>
+  </div>
+
+  <div id="pauseOverlay" class="overlay"><div class="pill">已暂停 · 点继续</div></div>
+
+  <div id="reviveOverlay" class="overlay dim">
+    <div class="card">
+      <h2>💚 免费复活？</h2>
+      <p id="reviveText">恢复 3 颗心</p>
+      <button id="reviveBtn" class="btn">复活继续跑</button>
+      <button id="giveUpBtn" class="btn btn-ghost">放弃，结算</button>
+    </div>
+  </div>
+
+  <div id="overOverlay" class="overlay dim">
+    <div class="card">
+      <h2>🏁 本局结束</h2>
+      <p id="resultText"></p>
+      <p id="formText"></p>
+      <p id="bestText" class="amber"></p>
+      <button id="againBtn" class="btn">再来一局</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

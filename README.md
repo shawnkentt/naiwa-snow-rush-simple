@@ -24,6 +24,8 @@
 仓库根目录的 `index.html` 是网页版入口，素材从原 2D 仓库的 CDN 加载，代码与小游戏版同一份 `game.js`。
 在仓库 Settings → Pages 里选 main 分支根目录即可发布（私密仓库需要 GitHub Pro，免费账号请先把仓库设为公开）。
 
+《奶蛙进化论》网页版：https://shawnkentt.github.io/naiwa-snow-rush-simple/evolution/ （代码在 `evolution/`）
+
 ## 构建
 
 ```bash
