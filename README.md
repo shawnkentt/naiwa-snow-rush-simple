@@ -19,6 +19,11 @@
 包体：整包约 **3.3 MB**（普通包上限 20 MB，未分包）。`src/`、`tools/`、`README.md`
 已在 `project.config.json` 的 packOptions 里排除打包。
 
+## 网页版（GitHub Pages）
+
+仓库根目录的 `index.html` 是网页版入口，素材从原 2D 仓库的 CDN 加载，代码与小游戏版同一份 `game.js`。
+在仓库 Settings → Pages 里选 main 分支根目录即可发布（私密仓库需要 GitHub Pro，免费账号请先把仓库设为公开）。
+
 ## 构建
 
 ```bash

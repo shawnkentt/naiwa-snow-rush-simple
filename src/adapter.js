@@ -64,7 +64,7 @@
   var nativeFetch = typeof fetch === 'function' ? fetch : null;
   G.fetch = function (url) {
     var file = String(url).split('?')[0];
-    if (G.__browserPreview && nativeFetch) return nativeFetch('assets/' + file);
+    if (G.__browserPreview && nativeFetch) return nativeFetch((G.__ASSET_BASE__ || 'assets/') + file);
     return Promise.resolve({
       arrayBuffer: function () {
         var fs = tt.getFileSystemManager();
@@ -174,6 +174,8 @@
   };
   function assetPath(src) {
     var file = String(src).split('?')[0].split('/').pop();
+    // 网页版（GitHub Pages）素材不在本仓库，由 index.html 设置 __ASSET_BASE__ 指向原 2D 仓库，用原始文件名
+    if (G.__ASSET_BASE__) return G.__ASSET_BASE__ + file;
     return 'assets/' + (ASSET_MAP[file] || file);
   }
 
