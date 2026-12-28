@@ -664,7 +664,8 @@ function Index() {
                 g.carAt = g.distance + carGap(g.distance);
             }
         }
-        g.speed = Math.min(0.53, 0.24 + g.distance / 2170) * (g.niuTime > 0 ? 1.45 : 1);
+        // 速度：630m 前原曲线（0.24→0.53），之后缓坡持续加速、无上限（奶狗4600m≈0.66、奶蛙6500m≈0.73）
+        g.speed = (g.distance <= 630 ? Math.min(0.53, 0.24 + g.distance / 2170) : 0.53 + (g.distance - 630) / 30000) * (g.niuTime > 0 ? 1.45 : 1);
         g.pos += (g.lane - g.pos) * Math.min(1, dt * 11);
         if (g.jumpV !== 0 || g.jumpY > 0) {
             g.jumpY += g.jumpV * dt;
