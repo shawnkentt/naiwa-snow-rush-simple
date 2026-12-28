@@ -130,6 +130,17 @@ const CAR_LINES = [
     '啊啊啊这个这个',
     '1000万以内最好的车！',
 ];
+// 难度递增：下一次触发间隔按当前距离所在阶段取随机值，奶狗(4600m)/奶蛙(6500m)后逐渐加密
+function duduGap(distance) {
+    if (distance >= 6500) return 150 + Math.random() * 100; // 奶蛙阶段 150-250m
+    if (distance >= 4600) return 180 + Math.random() * 120; // 奶狗阶段 180-300m
+    return 250 + Math.random() * 150; // 奶狗之前 250-400m（不变）
+}
+function carGap(distance) {
+    if (distance >= 6500) return 320 + Math.random() * 180; // 奶蛙阶段 320-500m
+    if (distance >= 4600) return 380 + Math.random() * 200; // 奶狗阶段 380-580m
+    return 500 + Math.random() * 250; // 奶狗之前 500-750m（不变）
+}
 function freshGame() {
     return {
         lane: 0, pos: 0, naiwaPose: 1, naiwaMoveT: 0, jumpY: 0, jumpV: 0, duck: 0,
@@ -650,7 +661,7 @@ function Index() {
             }
             if (g.carT >= 1.95) {
                 g.carPhase = 0;
-                g.carAt = g.distance + 500 + Math.random() * 250;
+                g.carAt = g.distance + carGap(g.distance);
             }
         }
         g.speed = Math.min(0.53, 0.24 + g.distance / 2170) * (g.niuTime > 0 ? 1.45 : 1);
@@ -746,7 +757,7 @@ function Index() {
             const zOff = 0.04 + Math.random() * 0.06;
             if (g.distance >= g.duduAt && g.bossTime <= 0) {
                 // 肥嘟嘟突袭排：突袭 + 一道静态障碍，出现必播配音；下次间隔 250-400m
-                g.duduAt = g.distance + 250 + Math.random() * 150;
+                g.duduAt = g.distance + duduGap(g.distance);
                 const side = Math.random() < 0.5 ? -1 : 1;
                 g.entities.push({
                     lane: side * 2.3, z: rowZ + 0.08, type: 'dudu', hit: false,
